@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import StatusUpdater from "./StatusUpdater";
 
 type ReportPageProps = {
   params: Promise<{
@@ -35,6 +36,12 @@ export default async function ReportPage({ params }: ReportPageProps) {
     .select("id, action_text, position")
     .eq("report_id", id)
     .order("position", { ascending: true });
+
+  const { data: history } = await supabase
+    .from("status_history")
+    .select("id, old_status, new_status, note, changed_at")
+    .eq("report_id", id)
+    .order("changed_at", { ascending: false });
 
   const formattedDate = new Intl.DateTimeFormat("en", {
     dateStyle: "medium",
@@ -141,6 +148,40 @@ export default async function ReportPage({ params }: ReportPageProps) {
                   </ol>
                 </article>
               )}
+
+              {history && history.length > 0 && (
+                <article className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+                  <h2 className="text-xl font-bold">Status history</h2>
+
+                  <div className="mt-5 space-y-4">
+                    {history.map((item) => (
+                      <div
+                        key={item.id}
+                        className="rounded-xl border border-slate-800 bg-slate-950 p-4"
+                      >
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                          <p className="font-semibold capitalize text-emerald-400">
+                            {item.new_status.replaceAll("_", " ")}
+                          </p>
+
+                          <p className="text-xs text-slate-500">
+                            {new Intl.DateTimeFormat("en", {
+                              dateStyle: "medium",
+                              timeStyle: "short",
+                            }).format(new Date(item.changed_at))}
+                          </p>
+                        </div>
+
+                        {item.note && (
+                          <p className="mt-3 text-sm leading-6 text-slate-300">
+                            {item.note}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              )}
             </div>
 
             <aside className="space-y-6">
@@ -190,6 +231,11 @@ export default async function ReportPage({ params }: ReportPageProps) {
                   </p>
                 </article>
               )}
+
+              <StatusUpdater
+                reportId={report.id}
+                currentStatus={report.status}
+              />
             </aside>
           </div>
         </section>
