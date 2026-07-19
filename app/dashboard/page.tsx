@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import LogoutButton from "./LogoutButton";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -26,13 +27,16 @@ export default async function DashboardPage() {
   const safeReports = reports ?? [];
 
   const totalReports = safeReports.length;
+
   const openReports = safeReports.filter(
     (report) =>
       !["in_progress", "resolved", "closed"].includes(report.status)
   ).length;
+
   const inProgressReports = safeReports.filter(
     (report) => report.status === "in_progress"
   ).length;
+
   const resolvedReports = safeReports.filter(
     (report) => report.status === "resolved"
   ).length;
@@ -43,21 +47,27 @@ export default async function DashboardPage() {
   return (
     <main className="min-h-screen bg-slate-950 px-6 py-10 text-white">
       <div className="mx-auto max-w-6xl">
-        <nav className="flex items-center justify-between">
+        <nav className="flex items-center justify-between gap-4">
           <Link href="/" className="text-2xl font-bold">
             CivicFix <span className="text-emerald-400">AI</span>
           </Link>
 
-          <Link
-            href="/reports/new"
-            className="rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950"
-          >
-            Create Report
-          </Link>
+          <div className="flex items-center gap-3">
+            <LogoutButton />
+
+            <Link
+              href="/reports/new"
+              className="rounded-lg bg-emerald-500 px-5 py-3 font-semibold text-slate-950"
+            >
+              Create Report
+            </Link>
+          </div>
         </nav>
 
         <section className="mt-14">
-          <p className="font-semibold text-emerald-400">Personal dashboard</p>
+          <p className="font-semibold text-emerald-400">
+            Personal dashboard
+          </p>
 
           <h1 className="mt-3 text-4xl font-bold">
             Welcome, {fullName}
@@ -87,7 +97,9 @@ export default async function DashboardPage() {
 
             <article className="rounded-xl border border-slate-800 bg-slate-900 p-6">
               <p className="text-sm text-slate-400">Resolved</p>
-              <p className="mt-3 text-3xl font-bold">{resolvedReports}</p>
+              <p className="mt-3 text-3xl font-bold">
+                {resolvedReports}
+              </p>
             </article>
           </div>
 
