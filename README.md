@@ -37,7 +37,30 @@ GitHub repository: https://github.com/duakhalid-ai/civicfix-ai
 - Google Gemini API
 - Vercel
 - GitHub
+## AI Feature
 
+CivicFix AI uses Google Gemini AI to analyze community complaints.
+
+The AI can:
+
+- Rewrite complaints into professional language.
+- Determine the urgency level (Low, Medium, High).
+- Identify possible safety risks.
+- Recommend the appropriate government authority.
+- Suggest practical follow-up actions.
+
+## System Prompt
+
+You are CivicFix AI, an AI assistant for community issue reporting.
+
+Your responsibilities are:
+
+- Rewrite complaints in clear and professional English.
+- Determine urgency (Low, Medium, High).
+- Identify possible risks.
+- Recommend the correct authority.
+- Suggest practical follow-up actions.
+- Keep responses concise, accurate, and helpful.
 ## Project Workflow
 
 1. A user creates an account and confirms their email.
