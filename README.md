@@ -105,7 +105,7 @@ GEMINI_API_KEY=your_gemini_api_key
 ## Screenshots
 
 ### Landing Page
-![Landing Page](public/screenshots/1-Landing%20Page.png)
+![Landing Page](public/screenshots/landing-page.png)
 
 ### Dashboard
 ![Dashboard](public/screenshots/4-DashBoard.png)
